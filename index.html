@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Español Transatlántico — Unit 1: Identity & Vibe</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --surface2: #1f1f1f;
+    --border: #2a2a2a;
+    --text: #f0ede6;
+    --muted: #888;
+    --accent: #e8b86d;
+    --accent2: #c05c3e;
+    --accent3: #5b9e8f;
+    --green: #4caf7d;
+    --red: #e05555;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0;
+    padding: 0 2rem;
+    overflow-x: auto;
+  }
+  .nav-brand {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+    padding: 1rem 1.5rem 1rem 0;
+    border-right: 1px solid var(--border);
+    margin-right: 1rem;
+    letter-spacing: -0.02em;
+  }
+  .nav-tabs { display: flex; gap: 0; }
+  .nav-tab {
+    padding: 1rem 1.2rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border: none; background: none;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+
+  /* SECTIONS */
+  .section { display: none; padding: 3rem 2rem; max-width: 960px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+  }
+  .hero-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--accent); font-style: italic; }
+  .hero p { color: var(--muted); font-size: 1rem; max-width: 500px; margin: 0 auto 3rem; }
+  
+  .roadmap {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    margin-top: 2rem;
+  }
+  .roadmap-item {
+    background: var(--surface);
+    padding: 1.8rem 1.5rem;
+    text-align: left;
+  }
+  .roadmap-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 0.5rem; }
+  .roadmap-title { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 0.4rem; line-height: 1.3; }
+  .roadmap-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+  /* TOPIC CARDS */
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .topic-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 8px 24px rgba(232,184,109,0.1); }
+  .topic-card .tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.6rem; }
+  .topic-card h3 { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .topic-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+
+  /* CONTENT PANELS */
+  .content-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-bottom: 1.5rem; }
+  .content-panel h2 { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.02em; }
+  .content-panel h3 { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 600; color: var(--accent); margin-bottom: 0.6rem; margin-top: 1.2rem; }
+  .content-panel p { font-size: 0.9rem; line-height: 1.7; color: #ccc; margin-bottom: 0.8rem; }
+
+  .divider { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  .col { background: var(--surface2); border-radius: 10px; padding: 1.2rem; }
+  .col h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.6rem; }
+  .col ul { list-style: none; }
+  .col ul li { font-size: 0.88rem; padding: 0.25rem 0; color: #ccc; border-bottom: 1px solid var(--border); }
+  .col ul li:last-child { border: none; }
+  .col ul li strong { color: var(--text); }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 1rem 0; }
+  th { background: var(--surface2); color: var(--accent); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.8rem 1rem; text-align: left; }
+  td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); color: #ccc; }
+  tr:last-child td { border: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .es { color: var(--text); font-weight: 500; }
+
+  /* BADGES */
+  .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 500; margin: 0.1rem; }
+  .badge-spain { background: rgba(192,92,62,0.2); color: #e8866e; border: 1px solid rgba(192,92,62,0.3); }
+  .badge-latam { background: rgba(91,158,143,0.2); color: #7ecfc0; border: 1px solid rgba(91,158,143,0.3); }
+  .badge-both { background: rgba(232,184,109,0.15); color: var(--accent); border: 1px solid rgba(232,184,109,0.3); }
+
+  .highlight-box { background: rgba(232,184,109,0.08); border: 1px solid rgba(232,184,109,0.25); border-radius: 10px; padding: 1.2rem; margin: 1rem 0; }
+  .highlight-box .emoji { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .highlight-box p { margin: 0; font-size: 0.88rem; line-height: 1.6; }
+
+  .fact-box { background: rgba(91,158,143,0.08); border: 1px solid rgba(91,158,143,0.25); border-radius: 10px; padding: 1.2rem; margin: 1rem 0; }
+  .fact-box p { margin: 0; font-size: 0.88rem; line-height: 1.6; color: #aaa; }
+
+  /* QUIZ */
+  .quiz-container { max-width: 680px; margin: 0 auto; }
+  .quiz-header { text-align: center; margin-bottom: 2rem; }
+  .quiz-header h2 { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
+  .quiz-header p { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; }
+  .quiz-score { font-family: 'Fraunces', serif; font-size: 3rem; font-weight: 900; color: var(--accent); }
+  
+  .quiz-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-bottom: 1rem; }
+  .quiz-q { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 1.5rem; line-height: 1.4; }
+  .quiz-q .es-word { color: var(--accent); font-style: italic; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .option {
+    padding: 0.9rem 1rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .option:hover:not(.disabled) { border-color: var(--accent); color: var(--accent); }
+  .option.correct { background: rgba(76,175,125,0.15); border-color: var(--green); color: var(--green); }
+  .option.wrong { background: rgba(224,85,85,0.15); border-color: var(--red); color: var(--red); }
+  .option.disabled { cursor: default; }
+  .quiz-feedback { margin-top: 1rem; font-size: 0.85rem; padding: 0.8rem 1rem; border-radius: 8px; display: none; }
+  .quiz-feedback.correct { background: rgba(76,175,125,0.12); color: var(--green); display: block; }
+  .quiz-feedback.wrong { background: rgba(224,85,85,0.12); color: #e88; display: block; }
+  
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; }
+  .btn {
+    padding: 0.7rem 1.4rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+    background: var(--surface2);
+    color: var(--text);
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 600; }
+  .btn-primary:hover { background: #f5c87a; color: #111; }
+  .progress-bar { flex: 1; height: 4px; background: var(--border); border-radius: 2px; margin: 0 1.2rem; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.3s; }
+  .progress-text { font-size: 0.8rem; color: var(--muted); }
+  
+  /* FLASHCARDS */
+  .flashcard-wrap { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+  .flashcard-container { width: 100%; max-width: 500px; height: 260px; perspective: 1000px; cursor: pointer; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.5s; }
+  .flashcard-container.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-face {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+  .flashcard-face.back { transform: rotateY(180deg); background: var(--surface2); border-color: var(--accent); }
+  .flashcard-hint { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); margin-bottom: 0.8rem; }
+  .flashcard-word { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 700; text-align: center; letter-spacing: -0.02em; }
+  .flashcard-sub { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; text-align: center; }
+  .flashcard-tap { font-size: 0.72rem; color: var(--muted); text-align: center; }
+  .fc-nav { display: flex; gap: 1rem; align-items: center; }
+  .fc-count { font-size: 0.85rem; color: var(--muted); min-width: 60px; text-align: center; }
+  
+  /* NUMBERS GAME */
+  .number-game { max-width: 500px; margin: 0 auto; text-align: center; }
+  .number-display { font-family: 'Fraunces', serif; font-size: 5rem; font-weight: 900; color: var(--accent); margin: 1rem 0; line-height: 1; }
+  .number-input { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.5rem; font-size: 1.1rem; font-family: 'DM Sans', sans-serif; color: var(--text); width: 100%; max-width: 320px; text-align: center; margin-bottom: 1rem; outline: none; transition: border-color 0.2s; }
+  .number-input:focus { border-color: var(--accent); }
+  .number-result { font-size: 1.1rem; min-height: 1.5rem; margin-bottom: 1rem; font-weight: 500; }
+  .number-result.win { color: var(--green); }
+  .number-result.lose { color: var(--red); }
+
+  /* SECTION TITLES */
+  .section-title { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 0.4rem; }
+  .section-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .roadmap { grid-template-columns: 1fr; }
+    .divider { grid-template-columns: 1fr; }
+    .options { grid-template-columns: 1fr; }
+    nav { padding: 0 1rem; }
+    .section { padding: 2rem 1rem; }
+    .hero { padding: 2.5rem 1rem 2rem; }
+  }
+
+  /* ANIMATIONS */
+  .section.active .content-panel, .section.active .topic-card {
+    animation: fadeUp 0.35s ease both;
+  }
+  .section.active .content-panel:nth-child(2) { animation-delay: 0.05s; }
+  .section.active .content-panel:nth-child(3) { animation-delay: 0.1s; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Español Transatlántico</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab('home')">Overview</button>
+    <button class="nav-tab" onclick="showTab('phonetics')">Phonetics</button>
+    <button class="nav-tab" onclick="showTab('pronouns')">Pronouns</button>
+    <button class="nav-tab" onclick="showTab('ser')">Ser</button>
+    <button class="nav-tab" onclick="showTab('nouns')">Nouns & Articles</button>
+    <button class="nav-tab" onclick="showTab('adjectives')">Adjectives</button>
+    <button class="nav-tab" onclick="showTab('numbers')">Numbers</button>
+    <button class="nav-tab" onclick="showTab('culture')">Culture</button>
+    <button class="nav-tab" onclick="showTab('quiz')">Quiz</button>
+    <button class="nav-tab" onclick="showTab('flashcards')">Flashcards</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="tab-home" class="section active">
+  <div class="hero">
+    <div class="hero-label">A1 / A2 · 10-Hour Module</div>
+    <h1>Identity &amp; <span>Vibe</span></h1>
+    <p>Your complete interactive guide to Unit 1 — phonetics, grammar, culture, and vocabulary all in one place.</p>
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="roadmap-label">Hours 1–3</div>
+        <div class="roadmap-title">The Sounds</div>
+        <div class="roadmap-desc">Phonetics, the "Th" myth, and greetings across regions.</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-label">Hours 4–7</div>
+        <div class="roadmap-title">The Grammar</div>
+        <div class="roadmap-desc">Subject pronouns, Ser (To Be), and noun gender.</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-label">Hours 8–10</div>
+        <div class="roadmap-title">The Details</div>
+        <div class="roadmap-desc">Adjectives, numbers 0–30, and your TikTok intro.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:960px;margin:0 auto;">
+    <div class="section-title" style="margin-bottom:0.4rem">Jump into a topic</div>
+    <div class="section-sub">Click any card to start studying</div>
+    <div class="topic-grid">
+      <div class="topic-card" onclick="showTab('phonetics')">
+        <div class="tag">Phonetics</div>
+        <h3>Vowels & The "Th" Myth</h3>
+        <p>Why Spain's Z sounds like "th" — and why it has nothing to do with a king's lisp.</p>
+      </div>
+      <div class="topic-card" onclick="showTab('pronouns')">
+        <div class="tag">Grammar</div>
+        <h3>Subject Pronouns</h3>
+        <p>Yo, tú, él… plus the Spain-only Vosotros and the Ustedes divide.</p>
+      </div>
+      <div class="topic-card" onclick="showTab('ser')">
+        <div class="tag">Grammar</div>
+        <h3>Verb: Ser (To Be)</h3>
+        <p>Full conjugation + the D.O.C.T.O.R. memory trick for when to use it.</p>
+      </div>
+      <div class="topic-card" onclick="showTab('nouns')">
+        <div class="tag">Grammar</div>
+        <h3>Noun Gender & Articles</h3>
+        <p>El vs La, Un vs Una — plus the pattern rules and tricky exceptions.</p>
+      </div>
+      <div class="topic-card" onclick="showTab('adjectives')">
+        <div class="tag">Vocabulary</div>
+        <h3>Adjective Agreement</h3>
+        <p>How adjectives change to match gender and number in Spanish.</p>
+      </div>
+      <div class="topic-card" onclick="showTab('numbers')">
+        <div class="tag">Vocabulary</div>
+        <h3>Numbers 0–30</h3>
+        <p>All the numbers, the irregular 11–15, and the combined 16–29.</p>
+      </div>
+      <div class="topic-card" onclick="showTab('culture')">
+        <div class="tag">Culture</div>
+        <h3>Greetings & Culture</h3>
+        <p>Besos, abrazos, and how greetings differ across Spain and Latin America.</p>
+      </div>
+      <div class="topic-card" onclick="showTab('quiz')">
+        <div class="tag">Practice</div>
+        <h3>Unit 1 Quiz</h3>
+        <p>Test yourself on everything from Ser conjugation to noun gender.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHONETICS -->
+<div id="tab-phonetics" class="section">
+  <div class="section-title">Phonetics</div>
+  <div class="section-sub">The sounds of Spanish — clean, crisp, and consistent</div>
+
+  <div class="content-panel">
+    <h2>The 5 Vowels</h2>
+    <p>Unlike English, Spanish vowels <strong>never change their sound</strong>. Each one is short and crisp — always the same, no exceptions.</p>
+    <table>
+      <tr><th>Vowel</th><th>Sound</th><th>Example</th><th>Pronunciation</th></tr>
+      <tr><td class="es" style="font-size:1.3rem">A</td><td>"Ah"</td><td>Casa</td><td>KAH-sah</td></tr>
+      <tr><td class="es" style="font-size:1.3rem">E</td><td>"Eh"</td><td>Elefante</td><td>eh-leh-FAHN-teh</td></tr>
+      <tr><td class="es" style="font-size:1.3rem">I</td><td>"Ee"</td><td>Iglesia</td><td>ee-GLEH-syah</td></tr>
+      <tr><td class="es" style="font-size:1.3rem">O</td><td>"Oh"</td><td>Oso</td><td>OH-soh</td></tr>
+      <tr><td class="es" style="font-size:1.3rem">U</td><td>"Oo"</td><td>Uva</td><td>OO-vah</td></tr>
+    </table>
+  </div>
+
+  <div class="content-panel">
+    <h2>The Z & C Split: Spain vs Latin America</h2>
+    <p>This is where the two major accents diverge. The letter <strong>Z</strong> and soft <strong>C</strong> (before E or I) are pronounced differently.</p>
+    <div class="divider">
+      <div class="col">
+        <h4>🌎 Latin America — Seseo</h4>
+        <ul>
+          <li>Z, Ce, Ci → sounds like <strong>"S"</strong></li>
+          <li><strong>Cero</strong> = <em>Seh-ro</em></li>
+          <li><strong>Ciudad</strong> = <em>see-u-DAD</em></li>
+          <li><strong>Zapato</strong> = <em>sah-PAH-toh</em></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>🇪🇸 Spain — Distinción</h4>
+        <ul>
+          <li>Z, Ce, Ci → sounds like <strong>"Th"</strong> (think)</li>
+          <li><strong>Cero</strong> = <em>Theh-ro</em></li>
+          <li><strong>Ciudad</strong> = <em>thyu-DAD</em></li>
+          <li><strong>Zapato</strong> = <em>thah-PAH-toh</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-panel">
+    <h2>🚫 The "Lisp" Myth — Debunked</h2>
+    <div class="highlight-box">
+      <div class="emoji">👑</div>
+      <p><strong>The Story:</strong> People claim a Spanish king had a lisp, and everyone in Spain copied him — so now they all speak with a "lisp."</p>
+    </div>
+    <h3>Why this is completely false</h3>
+    <p>The king most often named is Ferdinand II of Aragon (1452–1516). Here's the problem with the story:</p>
+    <div class="divider">
+      <div class="col">
+        <h4>No historical evidence</h4>
+        <ul>
+          <li>No records mention any speech defect</li>
+          <li>For a monarch, this would have been noted</li>
+          <li>Letters, chronicles — nothing</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>The timing is wrong</h4>
+        <ul>
+          <li>Sound changed over 200 years (15th–17th C)</li>
+          <li>Too gradual for one person's influence</li>
+          <li>Geography doesn't match royal court</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fact-box">
+      <p>🔬 <strong>The real explanation:</strong> The "Th" sound (Distinción) evolved naturally in medieval Castilian Spanish to distinguish words that sounded too similar — like <em>caza</em> (hunt) vs <em>casa</em> (house). It's linguistic evolution, not imitation. Northern/central Spain developed it; southern Spain and Latin America kept the "S" sound due to migration patterns.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PRONOUNS -->
+<div id="tab-pronouns" class="section">
+  <div class="section-title">Subject Pronouns</div>
+  <div class="section-sub">Who is doing the action — the foundation of every sentence</div>
+
+  <div class="content-panel">
+    <h2>The Complete Pronoun Grid</h2>
+    <table>
+      <tr><th>Pronoun (ES)</th><th>English</th><th>Notes</th></tr>
+      <tr><td class="es">Yo</td><td>I</td><td>Always lowercase in Spanish</td></tr>
+      <tr><td class="es">Tú</td><td>You (informal)</td><td>For friends, family, peers</td></tr>
+      <tr><td class="es">Él / Ella</td><td>He / She</td><td>Accent on Él distinguishes from "the" (el)</td></tr>
+      <tr><td class="es">Usted</td><td>You (formal)</td><td>Abbreviated: Ud. Used with respect</td></tr>
+      <tr><td class="es">Nosotros / Nosotras</td><td>We</td><td>-os = mixed/male, -as = all female</td></tr>
+      <tr><td class="es">Vosotros / Vosotras</td><td>You all (informal)</td><td>🇪🇸 Spain only!</td></tr>
+      <tr><td class="es">Ellos / Ellas</td><td>They</td><td>-os = mixed/male, -as = all female</td></tr>
+      <tr><td class="es">Ustedes</td><td>You all (formal/any)</td><td>Used everywhere, including Spain for formal</td></tr>
+    </table>
+  </div>
+
+  <div class="content-panel">
+    <h2>The "You Guys" Dilemma</h2>
+    <p>One of the biggest differences between Spain and Latin America:</p>
+    <div class="divider">
+      <div class="col">
+        <h4>🇪🇸 Spain — Vosotros</h4>
+        <ul>
+          <li>Used informally with friends/family</li>
+          <li><strong>¿Vosotros sois estudiantes?</strong></li>
+          <li>Has its own conjugation (-áis, -éis, -ís)</li>
+          <li>Ustedes = formal plural only</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>🌎 Latin America — Ustedes</h4>
+        <ul>
+          <li>Used for EVERYONE — formal &amp; informal</li>
+          <li><strong>¿Ustedes son estudiantes?</strong></li>
+          <li>Vosotros is never used</li>
+          <li>One fewer form to memorise!</li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight-box">
+      <p>💡 <strong>Study tip:</strong> If you're learning Latin American Spanish, you can skip Vosotros entirely in your active practice — but you'll want to recognise it when speaking with Spaniards.</p>
+    </div>
+  </div>
+
+  <div class="content-panel">
+    <h2>Quick Reference Quiz</h2>
+    <p style="margin-bottom:1rem">How would you say these in Spanish? Think about the pronoun needed:</p>
+    <table>
+      <tr><th>English Subject</th><th>Spanish Pronoun</th></tr>
+      <tr><td>My sister</td><td class="es">Ella</td></tr>
+      <tr><td>You and I</td><td class="es">Nosotros</td></tr>
+      <tr><td>The teacher (Mr. García)</td><td class="es">Él / Usted</td></tr>
+      <tr><td>You guys (Mexico)</td><td class="es">Ustedes</td></tr>
+      <tr><td>You guys (Spain, friends)</td><td class="es">Vosotros</td></tr>
+      <tr><td>All the girls in class</td><td class="es">Ellas</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- SER -->
+<div id="tab-ser" class="section">
+  <div class="section-title">Verb: Ser</div>
+  <div class="section-sub">To be — irregular and essential. You must memorise this one.</div>
+
+  <div class="content-panel">
+    <h2>Full Conjugation of Ser</h2>
+    <table>
+      <tr><th>Pronoun</th><th>Ser Form</th><th>Example</th><th>Translation</th></tr>
+      <tr><td class="es">Yo</td><td class="es">Soy</td><td>Yo soy alto.</td><td>I am tall.</td></tr>
+      <tr><td class="es">Tú</td><td class="es">Eres</td><td>Tú eres inteligente.</td><td>You are intelligent.</td></tr>
+      <tr><td class="es">Él / Ella / Usted</td><td class="es">Es</td><td>Ella es doctora.</td><td>She is a doctor.</td></tr>
+      <tr><td class="es">Nosotros</td><td class="es">Somos</td><td>Nosotros somos amigos.</td><td>We are friends.</td></tr>
+      <tr><td class="es">Vosotros</td><td class="es">Sois</td><td>Vosotros sois de España.</td><td>You all are from Spain.</td></tr>
+      <tr><td class="es">Ellos / Ustedes</td><td class="es">Son</td><td>Ellos son simpáticos.</td><td>They are friendly.</td></tr>
+    </table>
+  </div>
+
+  <div class="content-panel">
+    <h2>D.O.C.T.O.R. — When to Use Ser</h2>
+    <p>Ser describes <strong>permanent or defining characteristics</strong>. Use this acronym to remember:</p>
+    <table>
+      <tr><th>Letter</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td style="font-size:1.4rem;font-weight:700;color:var(--accent)">D</td><td><strong>Description</strong></td><td class="es">Yo soy alto. (I am tall.)</td></tr>
+      <tr><td style="font-size:1.4rem;font-weight:700;color:var(--accent)">O</td><td><strong>Origin</strong></td><td class="es">Soy de Nueva Zelanda.</td></tr>
+      <tr><td style="font-size:1.4rem;font-weight:700;color:var(--accent)">C</td><td><strong>Characteristic</strong></td><td class="es">El coche es rojo. (The car is red.)</td></tr>
+      <tr><td style="font-size:1.4rem;font-weight:700;color:var(--accent)">T</td><td><strong>Time</strong></td><td class="es">Son las tres. (It is 3 o'clock.)</td></tr>
+      <tr><td style="font-size:1.4rem;font-weight:700;color:var(--accent)">O</td><td><strong>Occupation</strong></td><td class="es">Somos estudiantes.</td></tr>
+      <tr><td style="font-size:1.4rem;font-weight:700;color:var(--accent)">R</td><td><strong>Relationship</strong></td><td class="es">Ella es mi madre.</td></tr>
+    </table>
+
+    <div class="highlight-box" style="margin-top:1.5rem">
+      <p>🎯 <strong>TikTok Intro template:</strong> <em>¡Qué onda! Me llamo [name]. Soy de [country]. Soy [adjective]. ¡Chau!</em></p>
+    </div>
+  </div>
+</div>
+
+<!-- NOUNS & ARTICLES -->
+<div id="tab-nouns" class="section">
+  <div class="section-title">Nouns & Articles</div>
+  <div class="section-sub">Every Spanish noun has a gender — masculine or feminine</div>
+
+  <div class="content-panel">
+    <h2>Gender of Nouns — The Rules</h2>
+    <div class="divider">
+      <div class="col">
+        <h4>Masculine (El / Un)</h4>
+        <ul>
+          <li>Usually end in <strong>-O</strong> → <em>el libro</em></li>
+          <li>End in <strong>-OR</strong> → <em>el doctor</em></li>
+          <li>End in <strong>-MA</strong> (Greek origin) → <em>el problema, el sistema</em></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Feminine (La / Una)</h4>
+        <ul>
+          <li>Usually end in <strong>-A</strong> → <em>la casa</em></li>
+          <li>End in <strong>-CIÓN / -SIÓN</strong> → <em>la estación</em></li>
+          <li>End in <strong>-DAD / -TAD</strong> → <em>la ciudad, la libertad</em></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fact-box" style="margin-top:1rem">
+      <p>⚠️ <strong>Watch out:</strong> Words ending in <strong>-ma</strong> that come from Greek are masculine even though they end in A! El problema ✓ &nbsp;·&nbsp; El sistema ✓ &nbsp;·&nbsp; El idioma ✓</p>
+    </div>
+  </div>
+
+  <div class="content-panel">
+    <h2>The Articles</h2>
+    <p>Articles must agree in gender and number with the noun they describe.</p>
+    <table>
+      <tr><th>Type</th><th>Masc. Singular</th><th>Fem. Singular</th><th>Masc. Plural</th><th>Fem. Plural</th></tr>
+      <tr>
+        <td><strong>Definite</strong> (The)</td>
+        <td class="es">El <br><small style="color:var(--muted)">el gato</small></td>
+        <td class="es">La <br><small style="color:var(--muted)">la gata</small></td>
+        <td class="es">Los <br><small style="color:var(--muted)">los gatos</small></td>
+        <td class="es">Las <br><small style="color:var(--muted)">las gatas</small></td>
+      </tr>
+      <tr>
+        <td><strong>Indefinite</strong> (A/Some)</td>
+        <td class="es">Un <br><small style="color:var(--muted)">un gato</small></td>
+        <td class="es">Una <br><small style="color:var(--muted)">una gata</small></td>
+        <td class="es">Unos <br><small style="color:var(--muted)">unos gatos</small></td>
+        <td class="es">Unas <br><small style="color:var(--muted)">unas gatas</small></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="content-panel">
+    <h2>Practice: What's the article?</h2>
+    <table>
+      <tr><th>Word</th><th>Gender</th><th>Article (singular)</th></tr>
+      <tr><td class="es">Computadora</td><td>Feminine (-a)</td><td class="es">La / Una</td></tr>
+      <tr><td class="es">Problema</td><td>Masculine (-ma, Greek)</td><td class="es">El / Un</td></tr>
+      <tr><td class="es">Doctor</td><td>Masculine (-or)</td><td class="es">El / Un</td></tr>
+      <tr><td class="es">Ciudad</td><td>Feminine (-dad)</td><td class="es">La / Una</td></tr>
+      <tr><td class="es">Estación</td><td>Feminine (-ción)</td><td class="es">La / Una</td></tr>
+      <tr><td class="es">Chica</td><td>Feminine (-a)</td><td class="es">La / Una</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ADJECTIVES -->
+<div id="tab-adjectives" class="section">
+  <div class="section-title">Adjective Agreement</div>
+  <div class="section-sub">In Spanish, adjectives change form to match the noun</div>
+
+  <div class="content-panel">
+    <h2>The Agreement Rule</h2>
+    <p>Adjectives must match the noun in <strong>gender</strong> (masculine/feminine) and <strong>number</strong> (singular/plural).</p>
+    <table>
+      <tr><th>Form</th><th>Example</th><th>Translation</th></tr>
+      <tr><td>Masc. Singular</td><td class="es">El chico <strong>alto</strong></td><td>The tall boy</td></tr>
+      <tr><td>Fem. Singular</td><td class="es">La chica <strong>alta</strong></td><td>The tall girl</td></tr>
+      <tr><td>Masc. Plural</td><td class="es">Los chicos <strong>altos</strong></td><td>The tall boys</td></tr>
+      <tr><td>Fem. Plural</td><td class="es">Las chicas <strong>altas</strong></td><td>The tall girls</td></tr>
+    </table>
+    <div class="fact-box">
+      <p>🇬🇧 In English: "The <em>red</em> cars" — red never changes. In Spanish: <em>Los coches <strong>rojos</strong></em> — the adjective must be masculine plural to match coches.</p>
+    </div>
+  </div>
+
+  <div class="content-panel">
+    <h2>Essential Adjectives to Know</h2>
+    <table>
+      <tr><th>Masc. / Fem.</th><th>English</th><th>Example</th></tr>
+      <tr><td class="es">Alto / Alta</td><td>Tall</td><td class="es">Ella es alta.</td></tr>
+      <tr><td class="es">Bajo / Baja</td><td>Short</td><td class="es">Él es bajo.</td></tr>
+      <tr><td class="es">Moreno / Morena</td><td>Dark-haired/dark-skinned</td><td class="es">Tú eres morena.</td></tr>
+      <tr><td class="es">Rubio / Rubia</td><td>Blonde</td><td class="es">Ellos son rubios.</td></tr>
+      <tr><td class="es">Feliz</td><td>Happy (no change in gender)</td><td class="es">Somos felices. (pl.)</td></tr>
+      <tr><td class="es">Simpático / Simpática</td><td>Friendly / Nice</td><td class="es">Ellas son simpáticas.</td></tr>
+      <tr><td class="es">Inteligente</td><td>Intelligent (no gender change)</td><td class="es">Eres inteligente.</td></tr>
+      <tr><td class="es">Creativo / Creativa</td><td>Creative</td><td class="es">Soy creativa.</td></tr>
+    </table>
+  </div>
+
+  <div class="content-panel">
+    <h2>Regional Vocabulary — The Pen</h2>
+    <p>Even everyday words can differ! A great example:</p>
+    <div class="divider">
+      <div class="col">
+        <h4>🇪🇸 Spain</h4>
+        <ul>
+          <li><strong>El Bolígrafo</strong> (or "Boli")</li>
+          <li>The formal word, often shortened</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>🌎 Latin America</h4>
+        <ul>
+          <li><strong>La Pluma</strong></li>
+          <li>Literally means "feather"!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NUMBERS -->
+<div id="tab-numbers" class="section">
+  <div class="section-title">Numbers 0–30</div>
+  <div class="section-sub">Patterns make these easier than they look</div>
+
+  <div class="content-panel">
+    <h2>The Numbers</h2>
+    <div class="divider">
+      <div class="col">
+        <h4>0–10 (Core)</h4>
+        <ul>
+          <li><strong>0</strong> — Cero</li>
+          <li><strong>1</strong> — Uno</li>
+          <li><strong>2</strong> — Dos</li>
+          <li><strong>3</strong> — Tres</li>
+          <li><strong>4</strong> — Cuatro</li>
+          <li><strong>5</strong> — Cinco</li>
+          <li><strong>6</strong> — Seis</li>
+          <li><strong>7</strong> — Siete</li>
+          <li><strong>8</strong> — Ocho</li>
+          <li><strong>9</strong> — Nueve</li>
+          <li><strong>10</strong> — Diez</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>11–15 (Irregular — memorise!)</h4>
+        <ul>
+          <li><strong>11</strong> — Once</li>
+          <li><strong>12</strong> — Doce</li>
+          <li><strong>13</strong> — Trece</li>
+          <li><strong>14</strong> — Catorce</li>
+          <li><strong>15</strong> — Quince</li>
+        </ul>
+        <h4 style="margin-top:1rem">16–19 (Dieci + number)</h4>
+        <ul>
+          <li><strong>16</strong> — Dieciséis</li>
+          <li><strong>17</strong> — Diecisiete</li>
+          <li><strong>18</strong> — Dieciocho</li>
+          <li><strong>19</strong> — Diecinueve</li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight-box">
+      <p>💡 <strong>20s pattern:</strong> Veinte (20) → Veintiuno, Veintidós, Veintitrés… up to 29. Then Treinta (30) for a fresh start.</p>
+    </div>
+  </div>
+
+  <div class="content-panel">
+    <h2>🎮 Number Game — Type the Spanish</h2>
+    <div class="number-game">
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:0.5rem">What is this number in Spanish?</p>
+      <div class="number-display" id="numberDisplay">7</div>
+      <input type="text" class="number-input" id="numberInput" placeholder="Type in Spanish…" autocomplete="off" />
+      <div class="number-result" id="numberResult"></div>
+      <div style="display:flex;gap:0.8rem;justify-content:center">
+        <button class="btn btn-primary" onclick="checkNumber()">Check</button>
+        <button class="btn" onclick="nextNumber()">Skip →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CULTURE -->
+<div id="tab-culture" class="section">
+  <div class="section-title">Culture & Greetings</div>
+  <div class="section-sub">How you say hello reveals a lot about where you are</div>
+
+  <div class="content-panel">
+    <h2>Besos vs Abrazos: The Greeting Guide</h2>
+    <table>
+      <tr><th>Region</th><th>Style</th><th>Details</th></tr>
+      <tr>
+        <td>🇪🇸 Spain</td>
+        <td class="es">Dos Besos</td>
+        <td>Two kisses — right cheek first, then left. Common between women and mixed-gender pairs.</td>
+      </tr>
+      <tr>
+        <td>🇦🇷 Argentina</td>
+        <td class="es">Un Beso</td>
+        <td>Just one kiss. Notably, even men greet each other with a kiss on the cheek.</td>
+      </tr>
+      <tr>
+        <td>🇲🇽 Mexico</td>
+        <td class="es">Handshake / Hug</td>
+        <td>Handshake or hug is common. Men often give a friendly back-pat ("palmada"). Women often greet with one cheek kiss.</td>
+      </tr>
+    </table>
+    <div class="highlight-box">
+      <p>👀 <strong>Cultural note:</strong> Don't be caught off guard! If someone goes in for a kiss greeting, follow their lead. In Spain, starting with the right cheek is the universal rule.</p>
+    </div>
+  </div>
+
+  <div class="content-panel">
+    <h2>The Arabic Influence — 700 Years of History</h2>
+    <p>The Moors (from North Africa) ruled Spain for centuries, leaving behind over <strong>4,000 Spanish words</strong>!</p>
+    <div class="highlight-box">
+      <div class="emoji">🕌</div>
+      <p><strong>Tip:</strong> Look for words starting with <em>"Al-"</em> — they're often of Arabic origin.</p>
+    </div>
+    <table>
+      <tr><th>Spanish Word</th><th>English</th><th>Arabic Root</th></tr>
+      <tr><td class="es">Alfombra</td><td>Carpet / Rug</td><td>Al-hanbal</td></tr>
+      <tr><td class="es">Almohada</td><td>Pillow</td><td>Al-mukhadda</td></tr>
+      <tr><td class="es">Ojalá</td><td>Hopefully / God willing</td><td>Inshallah</td></tr>
+      <tr><td class="es">Álgebra</td><td>Algebra</td><td>Al-jabr</td></tr>
+      <tr><td class="es">Alcohol</td><td>Alcohol</td><td>Al-kuhul</td></tr>
+    </table>
+  </div>
+
+  <div class="content-panel">
+    <h2>Spanish Around the World</h2>
+    <p>Spanish is the official language of <strong>21 countries</strong> across 3 continents.</p>
+    <div class="divider">
+      <div class="col">
+        <h4>Europe</h4>
+        <ul><li>🇪🇸 Spain — the origin of the language</li></ul>
+      </div>
+      <div class="col">
+        <h4>Africa</h4>
+        <ul><li>🇬🇶 Equatorial Guinea</li></ul>
+      </div>
+    </div>
+    <div class="col" style="margin-top:1rem">
+      <h4>The Americas (19 countries)</h4>
+      <ul>
+        <li>🇲🇽 Mexico &nbsp;·&nbsp; 🇨🇴 Colombia &nbsp;·&nbsp; 🇦🇷 Argentina &nbsp;·&nbsp; 🇻🇪 Venezuela &nbsp;·&nbsp; 🇵🇪 Peru</li>
+        <li>🇨🇱 Chile &nbsp;·&nbsp; 🇪🇨 Ecuador &nbsp;·&nbsp; 🇨🇺 Cuba &nbsp;·&nbsp; 🇩🇴 Dominican Republic &nbsp;·&nbsp; 🇧🇴 Bolivia</li>
+        <li>🇭🇳 Honduras &nbsp;·&nbsp; 🇵🇾 Paraguay &nbsp;·&nbsp; 🇸🇻 El Salvador &nbsp;·&nbsp; 🇳🇮 Nicaragua &nbsp;·&nbsp; 🇨🇷 Costa Rica</li>
+        <li>🇵🇦 Panama &nbsp;·&nbsp; 🇺🇾 Uruguay &nbsp;·&nbsp; 🇬🇹 Guatemala &nbsp;·&nbsp; 🇵🇷 Puerto Rico</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="tab-quiz" class="section">
+  <div class="quiz-container">
+    <div class="quiz-header">
+      <h2>Unit 1 Quiz</h2>
+      <p>Test your knowledge across all topics</p>
+    </div>
+    <div id="quizArea"></div>
+  </div>
+</div>
+
+<!-- FLASHCARDS -->
+<div id="tab-flashcards" class="section">
+  <div class="section-title" style="text-align:center">Flashcards</div>
+  <div class="section-sub" style="text-align:center">Click the card to flip it</div>
+  <div class="flashcard-wrap">
+    <div class="flashcard-container" id="flashcard" onclick="flipCard()">
+      <div class="flashcard-inner">
+        <div class="flashcard-face front">
+          <div class="flashcard-hint" id="fcHint">SPANISH</div>
+          <div class="flashcard-word" id="fcWord">Soy</div>
+          <div class="flashcard-sub" id="fcSub">Verb: Ser</div>
+        </div>
+        <div class="flashcard-face back">
+          <div class="flashcard-hint">ENGLISH</div>
+          <div class="flashcard-word" id="fcAnswer">I am</div>
+          <div class="flashcard-sub" id="fcAnswerSub">1st person singular</div>
+        </div>
+      </div>
+    </div>
+    <div class="flashcard-tap">Tap the card to reveal the answer</div>
+    <div class="fc-nav">
+      <button class="btn" onclick="prevCard()">← Prev</button>
+      <div class="fc-count" id="fcCount">1 / 30</div>
+      <button class="btn" onclick="nextCard()">Next →</button>
+    </div>
+    <button class="btn" onclick="shuffleCards()" style="margin-top:0.5rem">🔀 Shuffle</button>
+  </div>
+</div>
+
+<script>
+// ---- NAVIGATION ----
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  const map = {home:0,phonetics:1,pronouns:2,ser:3,nouns:4,adjectives:5,numbers:6,culture:7,quiz:8,flashcards:9};
+  if (map[id] !== undefined) tabs[map[id]].classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  if (id === 'quiz') initQuiz();
+}
+
+// ---- NUMBERS GAME ----
+const numbers = {0:'cero',1:'uno',2:'dos',3:'tres',4:'cuatro',5:'cinco',6:'seis',7:'siete',8:'ocho',9:'nueve',10:'diez',11:'once',12:'doce',13:'trece',14:'catorce',15:'quince',16:'dieciséis',17:'diecisiete',18:'dieciocho',19:'diecinueve',20:'veinte',21:'veintiuno',22:'veintidós',23:'veintitrés',24:'veinticuatro',25:'veinticinco',26:'veintiséis',27:'veintisiete',28:'veintiocho',29:'veintinueve',30:'treinta'};
+// Alternate spellings accepted
+const altNumbers = {16:['dieciseis'],17:['diecisiete'],22:['veintidos'],23:['veintitres'],26:['veintiseis'],28:['veintiocho']}; 
+let currentNum = 7;
+
+function randomNum() { return Math.floor(Math.random() * 31); }
+function nextNumber() {
+  currentNum = randomNum();
+  document.getElementById('numberDisplay').textContent = currentNum;
+  document.getElementById('numberInput').value = '';
+  document.getElementById('numberResult').textContent = '';
+  document.getElementById('numberResult').className = 'number-result';
+  document.getElementById('numberInput').focus();
+}
+function checkNumber() {
+  const input = document.getElementById('numberInput').value.trim().toLowerCase();
+  const correct = numbers[currentNum];
+  const alts = altNumbers[currentNum] || [];
+  if (input === correct || alts.includes(input)) {
+    document.getElementById('numberResult').textContent = '✓ Correct! ' + correct;
+    document.getElementById('numberResult').className = 'number-result win';
+    setTimeout(nextNumber, 1200);
+  } else if (!input) {
+    document.getElementById('numberResult').textContent = 'Type something!';
+    document.getElementById('numberResult').className = 'number-result';
+  } else {
+    document.getElementById('numberResult').textContent = '✗ The answer is: ' + correct;
+    document.getElementById('numberResult').className = 'number-result lose';
+    setTimeout(nextNumber, 1800);
+  }
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('tab-numbers').classList.contains('active')) checkNumber();
+});
+
+// ---- QUIZ ----
+const quizData = [
+  {q:'What does "Yo soy" mean?', opts:['I am','You are','He is','We are'], ans:0, exp:'Yo = I, Soy = am (Ser, 1st person)'},
+  {q:'Which pronoun means "you all" and is ONLY used in Spain?', opts:['Ustedes','Vosotros','Ellos','Nosotros'], ans:1, exp:'Vosotros is Spain-only. Latin America always uses Ustedes.'},
+  {q:'How do you say "We are friends" in Spanish?', opts:['Nosotros sois amigos.','Nosotros somos amigos.','Vosotros son amigos.','Ellos somos amigos.'], ans:1, exp:'Nosotros → Somos. "Somos amigos" = We are friends.'},
+  {q:'What is the correct article for "problema"?', opts:['La','Las','El','Los'], ans:2, exp:'Problema ends in -ma (Greek origin), so it\'s masculine: El problema.'},
+  {q:'In the D.O.C.T.O.R. acronym, what does "O" stand for (first O)?', opts:['Occupation','Origin','Other','Obligation'], ans:1, exp:'The first O in D.O.C.T.O.R. stands for Origin — e.g. Soy de México.'},
+  {q:'How do people greet in Argentina?', opts:['Dos besos (two kisses)','Handshake only','Un beso (one kiss)','Bow'], ans:2, exp:'In Argentina, one kiss — even between men!'},
+  {q:'"La ciudad" — what grammatical gender is "ciudad"?', opts:['Masculine','Feminine','Neutral','It varies'], ans:1, exp:'Words ending in -dad are feminine: la ciudad, la libertad.'},
+  {q:'In Spain, how is the letter Z pronounced?', opts:['Like "S"','Like "H"','Like "Th" (think)','Like "Z" in English'], ans:2, exp:'Spain uses Distinción: Z/Ce/Ci → "Th" sound. LatAm uses "S".'},
+  {q:'How do you say "She is a doctor" in Spanish?', opts:['Ella soy doctora.','Ella eres doctora.','Ella es doctora.','Ella son doctora.'], ans:2, exp:'Ella → Es. Ella es doctora.'},
+  {q:'What does "Ojalá" mean and what is its origin?', opts:['Goodbye — English','Hopefully — Arabic','Please — French','Yes — Latin'], ans:1, exp:'Ojalá means "hopefully / God willing" and comes from Arabic (Inshallah).'},
+  {q:'What number is "Quince" in Spanish?', opts:['13','14','15','16'], ans:2, exp:'Quince = 15. 11-15 are irregular and must be memorised.'},
+  {q:'How do you make "alto" (tall) feminine plural?', opts:['Alto','Alta','Altos','Altas'], ans:3, exp:'Feminine plural: change -o to -a, add -s → Altas. Las chicas altas.'},
+  {q:'In Mexico, what is a common greeting style between men?', opts:['Two kisses','One kiss','Handshake or hug + palmada','Bow'], ans:2, exp:'In Mexico, men typically shake hands, hug, or give a back-pat (palmada).'},
+  {q:'What does "Somos" mean?', opts:['You are','They are','He is','We are'], ans:3, exp:'Somos = We are (Nosotros form of Ser).'},
+  {q:'How many countries have Spanish as an official language?', opts:['15','18','21','25'], ans:2, exp:'Spanish is official in 21 countries across Europe, the Americas, and Africa.'},
+];
+
+let currentQ = 0, score = 0, answered = false;
+
+function initQuiz() {
+  currentQ = 0; score = 0; answered = false;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if (currentQ >= quizData.length) { showResult(); return; }
+  answered = false;
+  const q = quizData[currentQ];
+  const pct = (currentQ / quizData.length * 100).toFixed(0);
+  document.getElementById('quizArea').innerHTML = `
+    <div class="quiz-card">
+      <div class="quiz-q">${q.q}</div>
+      <div class="options">
+        ${q.opts.map((o,i) => `<div class="option" id="opt${i}" onclick="selectOption(${i})">${o}</div>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="qFeedback"></div>
+    </div>
+    <div class="quiz-nav">
+      <div class="progress-text">${currentQ + 1} / ${quizData.length}</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" style="display:none">Next →</button>
+    </div>
+  `;
+}
+
+function selectOption(i) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[currentQ];
+  const opts = document.querySelectorAll('.option');
+  opts.forEach(o => o.classList.add('disabled'));
+  if (i === q.ans) {
+    opts[i].classList.add('correct');
+    score++;
+    document.getElementById('qFeedback').textContent = '✓ Correct! ' + q.exp;
+    document.getElementById('qFeedback').className = 'quiz-feedback correct';
+  } else {
+    opts[i].classList.add('wrong');
+    opts[q.ans].classList.add('correct');
+    document.getElementById('qFeedback').textContent = '✗ ' + q.exp;
+    document.getElementById('qFeedback').className = 'quiz-feedback wrong';
+  }
+  document.getElementById('nextBtn').style.display = 'inline-block';
+}
+
+function nextQuestion() { currentQ++; renderQuestion(); }
+
+function showResult() {
+  const pct = Math.round(score / quizData.length * 100);
+  let msg = pct >= 80 ? '¡Excelente! 🎉' : pct >= 60 ? '¡Bien! Keep practising.' : 'Keep going — you\'ve got this! 💪';
+  document.getElementById('quizArea').innerHTML = `
+    <div class="quiz-card" style="text-align:center;padding:3rem 2rem">
+      <div class="quiz-score">${score}/${quizData.length}</div>
+      <div style="font-size:1.1rem;margin:0.5rem 0;color:var(--accent)">${pct}%</div>
+      <div style="font-size:1.2rem;margin:1rem 0">${msg}</div>
+      <button class="btn btn-primary" onclick="initQuiz()" style="margin-top:1rem">Try Again</button>
+    </div>
+  `;
+}
+
+// ---- FLASHCARDS ----
+const cards = [
+  {es:'Soy', cat:'Ser', en:'I am', note:'1st person singular'},
+  {es:'Eres', cat:'Ser', en:'You are (informal)', note:'2nd person singular'},
+  {es:'Es', cat:'Ser', en:'He/She/It is', note:'3rd person singular'},
+  {es:'Somos', cat:'Ser', en:'We are', note:'1st person plural'},
+  {es:'Sois', cat:'Ser', en:'You all are', note:'Spain only'},
+  {es:'Son', cat:'Ser', en:'They are / You all are', note:'3rd / 2nd person plural'},
+  {es:'Yo', cat:'Pronoun', en:'I', note:'Subject pronoun'},
+  {es:'Tú', cat:'Pronoun', en:'You (informal)', note:'Accent distinguishes from "tu" (your)'},
+  {es:'Él / Ella', cat:'Pronoun', en:'He / She', note:'Accent on Él'},
+  {es:'Nosotros', cat:'Pronoun', en:'We', note:'Can be Nosotras (all female)'},
+  {es:'Vosotros', cat:'Pronoun', en:'You all (Spain)', note:'Spain informal plural only'},
+  {es:'Ustedes', cat:'Pronoun', en:'You all', note:'Used everywhere in LatAm'},
+  {es:'El / Los', cat:'Article', en:'The (masc.)', note:'Definite article'},
+  {es:'La / Las', cat:'Article', en:'The (fem.)', note:'Definite article'},
+  {es:'Un / Una', cat:'Article', en:'A / An', note:'Indefinite article'},
+  {es:'Alto / Alta', cat:'Adjective', en:'Tall', note:'Changes by gender'},
+  {es:'Bajo / Baja', cat:'Adjective', en:'Short', note:'Changes by gender'},
+  {es:'Moreno / Morena', cat:'Adjective', en:'Dark hair/complexion', note:'Changes by gender'},
+  {es:'Simpático/a', cat:'Adjective', en:'Friendly / Nice', note:'Changes by gender'},
+  {es:'Ocho', cat:'Number', en:'Eight', note:'0-10 core'},
+  {es:'Quince', cat:'Number', en:'Fifteen', note:'Irregular 11-15'},
+  {es:'Veinte', cat:'Number', en:'Twenty', note:'Base for 21-29'},
+  {es:'Dieciséis', cat:'Number', en:'Sixteen', note:'Dieci + séis'},
+  {es:'Treinta', cat:'Number', en:'Thirty', note:'New base number'},
+  {es:'Alfombra', cat:'Culture', en:'Carpet / Rug', note:'From Arabic'},
+  {es:'Ojalá', cat:'Culture', en:'Hopefully / God willing', note:'From Arabic'},
+  {es:'Bolígrafo', cat:'Vocab', en:'Pen (Spain)', note:'Often shortened to "Boli"'},
+  {es:'Pluma', cat:'Vocab', en:'Pen (Latin America)', note:'Literally "feather"'},
+  {es:'Distinción', cat:'Phonetics', en:'Z/C → "Th" sound', note:'Spain pronunciation'},
+  {es:'Seseo', cat:'Phonetics', en:'Z/C → "S" sound', note:'Latin America pronunciation'},
+];
+
+let fcIndex = 0;
+
+function updateCard() {
+  const c = cards[fcIndex];
+  document.getElementById('flashcard').classList.remove('flipped');
+  setTimeout(() => {
+    document.getElementById('fcHint').textContent = c.cat.toUpperCase();
+    document.getElementById('fcWord').textContent = c.es;
+    document.getElementById('fcSub').textContent = '';
+    document.getElementById('fcAnswer').textContent = c.en;
+    document.getElementById('fcAnswerSub').textContent = c.note;
+    document.getElementById('fcCount').textContent = (fcIndex + 1) + ' / ' + cards.length;
+  }, 50);
+}
+
+function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+function nextCard() { fcIndex = (fcIndex + 1) % cards.length; updateCard(); }
+function prevCard() { fcIndex = (fcIndex - 1 + cards.length) % cards.length; updateCard(); }
+function shuffleCards() {
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  fcIndex = 0; updateCard();
+}
+
+// init
+updateCard();
+nextNumber();
+</script>
+</body>
+</html>
